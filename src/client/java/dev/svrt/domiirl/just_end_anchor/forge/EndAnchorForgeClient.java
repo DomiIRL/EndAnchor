@@ -18,9 +18,11 @@ public final class EndAnchorForgeClient {
 	}
 
 	static void init(FMLJavaModLoadingContext context) {
-		//? if >=1.21.6 {
-		EntityRenderersEvent.RegisterRenderers.getBus(context.getModBusGroup()).addListener(EndAnchorForgeClient::onRegisterRenderers);
-		//?} else {
+		//? if >=26.1 {
+		EntityRenderersEvent.RegisterRenderers.BUS.addListener(EndAnchorForgeClient::onRegisterRenderers);
+		//?} else if >=1.21.6 {
+		/^EntityRenderersEvent.RegisterRenderers.getBus(context.getModBusGroup()).addListener(EndAnchorForgeClient::onRegisterRenderers);
+		^///?} else {
 		/^context.getModEventBus().addListener(EndAnchorForgeClient::onRegisterRenderers);
 		^///?}
 		//? if <1.19 {
