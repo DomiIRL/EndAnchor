@@ -21,17 +21,17 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "dev.svrt.domiirl.just_end_anchor.EndAnchorMod"
+      "dev.svrt.domiirl.just_end_anchor.fabric.EndAnchorFabric"
     ],
     "client": [
-      "dev.svrt.domiirl.just_end_anchor.client.EndAnchorModClient"
+      "dev.svrt.domiirl.just_end_anchor.fabric.EndAnchorFabricClient"
     ]
   },
   "mixins": [
     "just_end_anchor.mixins.json"
   ],
-  "accessWidener": "just_end_anchor.accesswidener",
   "depends": {
-    "minecraft": ">=1.21.6 <=1.21.8"
+    "minecraft": "${minecraft}",
+    "fabric-api": "*"
   }
 }

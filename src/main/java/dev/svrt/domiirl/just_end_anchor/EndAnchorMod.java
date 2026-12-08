@@ -1,19 +1,20 @@
 package dev.svrt.domiirl.just_end_anchor;
 
-import dev.svrt.domiirl.just_end_anchor.common.registry.ModBlockEntities;
-import dev.svrt.domiirl.just_end_anchor.common.registry.ModBlocks;
-import dev.svrt.domiirl.just_end_anchor.common.registry.ModItems;
-import net.fabricmc.api.ModInitializer;
+import net.minecraft.resources.Identifier;
 
-public class EndAnchorMod implements ModInitializer {
+public final class EndAnchorMod {
 
 	public static final String MOD_ID = "just_end_anchor";
 
-	@Override
-	public void onInitialize() {
-		ModBlocks.init();
-		ModItems.init();
-		ModBlockEntities.init();
+	private EndAnchorMod() {
+	}
+
+	public static Identifier id(String path) {
+		//? if >=1.21 {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
+		//?} else {
+		/*return new Identifier(MOD_ID, path);
+		*///?}
 	}
 
 }

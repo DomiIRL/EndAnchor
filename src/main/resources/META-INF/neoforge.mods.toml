@@ -1,0 +1,22 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "tr7zw Protective License"
+issueTrackerURL = "https://github.com/DomiIRL/EndAnchor/issues"
+
+[[mods]]
+modId = "just_end_anchor"
+version = "${version}"
+displayName = "Just An End Anchor"
+authors = "DomiIRL, Eudacye"
+description = "Adds a new End Anchor Item that makes it possible to respawn in the end!"
+${icon_key} = "assets/just_end_anchor/icon.png"
+displayURL = "https://www.curseforge.com/minecraft/mc-mods/just-an-end-anchor"
+
+[[mixins]]
+config = "just_end_anchor.mixins.json"
+
+[[dependencies.just_end_anchor]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft}"
+side = "BOTH"

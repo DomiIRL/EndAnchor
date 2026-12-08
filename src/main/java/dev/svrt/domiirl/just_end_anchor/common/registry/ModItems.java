@@ -1,43 +1,36 @@
 package dev.svrt.domiirl.just_end_anchor.common.registry;
 
 import dev.svrt.domiirl.just_end_anchor.EndAnchorMod;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import dev.svrt.domiirl.just_end_anchor.platform.Platform;
 import net.minecraft.core.Registry;
+//? if >=1.19.3 {
 import net.minecraft.core.registries.BuiltInRegistries;
+//?} else {
+/*import net.minecraft.world.item.CreativeModeTab;
+*///?}
+//? if >=1.21.2 {
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+//?}
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-
-import java.util.function.Function;
 
 public class ModItems {
 
 	public static Item END_ANCHOR;
 
 	public static void init() {
-		END_ANCHOR = register(ModBlocks.END_ANCHOR);
-
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
-			entries.accept(END_ANCHOR);
-		});
+		//? if >=1.21.2 {
+		Item.Properties properties = new Item.Properties()
+			.setId(ResourceKey.create(Registries.ITEM, EndAnchorMod.id("end_anchor")))
+			.useBlockDescriptionPrefix();
+		//?} else if >=1.19.3 {
+		/*Item.Properties properties = new Item.Properties();
+		*///?} else {
+		/*// Creative tabs were picked on the item until 1.19.3
+		Item.Properties properties = new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS);
+		*///?}
+		END_ANCHOR = Platform.register(BuiltInRegistries.ITEM, EndAnchorMod.id("end_anchor"), new BlockItem(ModBlocks.END_ANCHOR, properties));
 	}
 
-	private static Item register(Block block) {
-		return register(BuiltInRegistries.BLOCK.getKey(block).getPath(), properties -> new BlockItem(block, properties), new Item.Properties());
-	}
-
-	public static Item register(String name, Function<Item.Properties, Item> itemFactory, Item.Properties properties) {
-		ResourceLocation itemId = ResourceLocation.fromNamespaceAndPath(EndAnchorMod.MOD_ID, name);
-		Item item = itemFactory.apply(properties.setId(keyOfItem(name)));
-		Registry.register(BuiltInRegistries.ITEM, itemId, item);
-		return item;
-	}
-
-	private static ResourceKey<Item> keyOfItem(String name) {
-		return ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(EndAnchorMod.MOD_ID, name));
-	}
 }

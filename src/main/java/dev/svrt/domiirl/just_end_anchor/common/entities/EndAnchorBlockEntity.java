@@ -15,4 +15,5 @@ public class EndAnchorBlockEntity extends TheEndPortalBlockEntity {
 	public EndAnchorBlockEntity(BlockPos blockPos, BlockState blockState) {
 		this(ModBlockEntities.END_ANCHOR, blockPos, blockState);
 	}
+
 }

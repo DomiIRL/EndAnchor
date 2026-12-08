@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "description": "Just An End Anchor resources",
+    ${pack_format}
+  }
+}
