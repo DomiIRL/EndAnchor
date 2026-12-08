@@ -20,29 +20,28 @@
     "charge_end_anchor": {
       "trigger": "minecraft:item_used_on_block",
       "conditions": {
-        "location": [
-          {
-            "condition": "minecraft:location_check",
-            "predicate": {
-              "block": {
-                "blocks": [
-                  "just_end_anchor:end_anchor"
-                ],
-                "state": {
-                  "charges": "4"
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "block": {
+                  "blocks": "just_end_anchor:end_anchor",
+                  "state": {
+                    "charges": "4"
+                  }
                 }
               }
+            },
+            {
+              "type": "minecraft:match_tool",
+              "predicate": {
+                "items": "minecraft:ender_pearl"
+              }
             }
-          },
-          {
-            "condition": "minecraft:match_tool",
-            "predicate": {
-              "items": [
-                "minecraft:ender_pearl"
-              ]
-            }
-          }
-        ]
+          ]
+        }
       }
     }
   },
