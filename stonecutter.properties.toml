@@ -19,6 +19,11 @@ deps.fabric_api = "0.169.2+26.4"
 mod.mc_compat = "[26.4, 26.5)"
 deps.neoforge = "26.4.0.0-beta"
 
+[forge."26.4"]
+mod.mc_compat = "[26.4, 26.5)"
+deps.forge = "67.0.0"
+mod.pack_format = "129"
+
 ["26.3"]
 mod.mc_releases = ["26.3"]
 
