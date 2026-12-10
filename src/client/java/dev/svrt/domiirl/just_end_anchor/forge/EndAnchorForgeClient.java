@@ -5,9 +5,10 @@ import dev.svrt.domiirl.just_end_anchor.client.renderer.EndAnchorBlockEntityRend
 //? if >=26.4 {
 /^import dev.svrt.domiirl.just_end_anchor.EndAnchorMod;
 import dev.svrt.domiirl.just_end_anchor.common.entities.EndAnchorBlockEntity;
-import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraftforge.registries.RegisterEvent;
+import net.minecraft.core.MappedRegistry;
+import net.minecraft.core.Registry;
 ^///?} else {
 import dev.svrt.domiirl.just_end_anchor.common.registry.ModBlockEntities;
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -27,10 +28,13 @@ public final class EndAnchorForgeClient {
 
 	static void init(FMLJavaModLoadingContext context) {
 		//? if >=26.4 {
-		/^// Block entity renderers are a client registry keyed by the block entity type's id
-		RegisterEvent.getBus(context.getModBusGroup()).addListener(event -> event.register(ClientRegistries.BLOCK_ENTITY_RENDERER,
-			EndAnchorMod.id("end_anchor"),
-			() -> (BlockEntityRendererProvider<EndAnchorBlockEntity, EndAnchorBlockEntityRenderer.State>) EndAnchorBlockEntityRenderer::new));
+		/^// Block entity renderers are a client registry keyed by the block entity type's id. Forge 67 neither wraps the
+		// client registries nor fires RegisterEvent for them, and ClientBootstrap froze them before mods load.
+		MappedRegistry<BlockEntityRendererProvider<?, ?>> renderers = (MappedRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER;
+		BlockEntityRendererProvider<EndAnchorBlockEntity, EndAnchorBlockEntityRenderer.State> renderer = EndAnchorBlockEntityRenderer::new;
+		renderers.unfreeze();
+		Registry.register(renderers, EndAnchorMod.id("end_anchor"), renderer);
+		renderers.freeze();
 		^///?} else if >=26.1 {
 		EntityRenderersEvent.RegisterRenderers.BUS.addListener(EndAnchorForgeClient::onRegisterRenderers);
 		//?} else if >=1.21.6 {
