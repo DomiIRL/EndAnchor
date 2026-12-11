@@ -4,7 +4,7 @@
 
 [![](https://i.imgur.com/Dv780sE.png)](https://www.curseforge.com/minecraft/mc-mods/fabric-api)
 [![](https://i.imgur.com/c1fCoHy.png)](https://discord.gg/7BSqZa9r3P)
-[![](https://i.imgur.com/GH0SZoc.png)](https://github.com/KxmischesDomi/EndAnchor/issues)
+[![](https://i.imgur.com/GH0SZoc.png)](https://github.com/DomiIRL/EndAnchor/issues)
 
 [![Modrinth](https://img.shields.io/modrinth/dt/WlyYERS6?logo=modrinth&style=for-the-badge)](https://modrinth.com/mod/just-an-end-anchor)
 [![Modrinth](https://img.shields.io/modrinth/game-versions/WlyYERS6?logo=modrinth&style=for-the-badge)](https://modrinth.com/mod/just-an-end-anchor)
